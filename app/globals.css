@@ -54,9 +54,97 @@ body {
   animation: dev-shimmer 3.6s ease-in-out infinite;
 }
 
+
+/* ── Natal ── */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50%      { opacity: 0.75; filter: brightness(1.5); }
+}
+.xmas-twinkle {
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+/* luzinhas: uma onda de brilho corre pelo festão */
+@keyframes xmas-bulb {
+  0%, 100% { opacity: 0.3; }
+  8%       { opacity: 1; }
+  30%      { opacity: 0.45; }
+}
+.xmas-bulb {
+  animation: xmas-bulb 2.4s linear infinite;
+}
+
+/* enfeite estourado/renascendo */
+.xmas-ball {
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+/* dourado com brilho passando devagar pelas letras */
+@keyframes xmas-gold-sheen {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+.xmas-gold {
+  background: linear-gradient(100deg, #9a7220 0%, #e8c46a 30%, #fff6d6 45%, #e8c46a 60%, #9a7220 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(201, 154, 46, 0.35));
+  animation: xmas-gold-sheen 7s linear infinite;
+}
+
+/* título escrito por uma caneta de luz (0.4s de espera + 2.4s escrevendo) */
+@keyframes xmas-write {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to   { clip-path: inset(-20% 0 -20% 0); }
+}
+.xmas-write {
+  animation:
+    xmas-gold-sheen 7s linear infinite,
+    xmas-write 2.4s var(--ease-in-out) 0.4s both;
+}
+@keyframes xmas-pen {
+  0%   { transform: translateX(-100%); opacity: 0; }
+  6%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+.xmas-pen {
+  opacity: 0;
+  animation: xmas-pen 2.4s var(--ease-in-out) 0.4s both;
+}
+
+@keyframes xmas-rise {
+  from { opacity: 0; transform: translateY(10px); letter-spacing: -0.02em; }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.xmas-sub {
+  animation: xmas-rise 0.9s var(--ease-out) 2.6s both;
+}
+@keyframes xmas-halo {
+  0%   { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.xmas-halo {
+  animation: xmas-halo 1.2s var(--ease-out) 2.6s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hazard-scroll,
-  .animate-dev-shimmer {
+  .animate-dev-shimmer,
+  .xmas-twinkle,
+  .xmas-bulb,
+  .xmas-gold,
+  .xmas-write,
+  .xmas-pen,
+  .xmas-sub,
+  .xmas-halo {
     animation: none;
   }
 }

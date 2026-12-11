@@ -8,6 +8,8 @@ import { HubCard } from './HubCard'
 import { SocialLinks } from './SocialLinks'
 import { EmployeeArea } from './EmployeeArea'
 import { DevelopmentArea } from './DevelopmentArea'
+import { ChristmasDecor } from './ChristmasDecor'
+import { ChristmasGreeting } from './ChristmasGreeting'
 import { leftLinks, portalLinks, sacLinks } from '@/lib/hub-links'
 
 const SPLINE_SCENE = 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode'
@@ -83,6 +85,8 @@ export function HubPageClient() {
       className="relative flex flex-col items-center justify-center min-h-screen w-full text-foreground overflow-hidden"
       style={{ backgroundColor: '#000000' }}
     >
+      <ChristmasDecor />
+
       {/* spotlight fixo — cobre toda a página fora do card */}
       <motion.div
         className="pointer-events-none fixed rounded-full blur-2xl"
@@ -109,7 +113,7 @@ export function HubPageClient() {
       >
 
         {/* ── HEADER com logo ── */}
-        <div className="w-full flex justify-center pb-4 sm:pb-6 relative" style={{ zIndex: 10 }}>
+        <div className="w-full flex justify-center pt-6 pb-2 relative" style={{ zIndex: 10 }}>
           <Image
             src="/logo.png"
             alt="Biodinâmica"
@@ -118,6 +122,11 @@ export function HubPageClient() {
             priority
             className="h-14 sm:h-20 lg:h-24 w-auto object-contain"
           />
+        </div>
+
+        {/* ── SAUDAÇÃO DE NATAL ── */}
+        <div className="w-full flex justify-center pb-6 sm:pb-8 relative" style={{ zIndex: 10 }}>
+          <ChristmasGreeting />
         </div>
 
         {/* ── LAYOUT: esquerda | robô | direita ── */}
